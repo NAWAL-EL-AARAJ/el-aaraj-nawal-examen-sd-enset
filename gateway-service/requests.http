@@ -1,0 +1,41 @@
+### Tous les appels passent par la gateway : http://localhost:8889
+
+### 1) Creation d'un beneficiaire
+POST http://localhost:8889/commands/beneficiaries/create
+Content-Type: application/json
+
+{
+  "nom": "El Aaraj",
+  "prenom": "Nawal",
+  "rib": "123456789012345678901234",
+  "type": "PHYSIQUE"
+}
+
+> {% client.global.set("beneficiaryId", response.body); %}
+
+### 2) Liste des beneficiaires
+GET http://localhost:8889/query/beneficiaries/all
+
+### 3) Creation d'un virement vers ce beneficiaire
+POST http://localhost:8889/commands/transfers/create
+Content-Type: application/json
+
+{
+  "beneficiaryId": "{{beneficiaryId}}",
+  "ribSource": "111122223333444455556666",
+  "montant": 1500,
+  "description": "Virement via gateway",
+  "type": "NORMAL"
+}
+
+### 4) Liste des virements
+GET http://localhost:8889/query/transfers/all
+
+### 5) Chat-bot
+GET http://localhost:8889/chat?query=Liste tous les bénéficiaires et leurs virements
+
+### 6) Via le discovery locator (nom du service en minuscules)
+GET http://localhost:8889/beneficiary-service/query/beneficiaries/all
+
+### 7) Preuve que la config vient de config-service (appel direct)
+GET http://localhost:8081/config/message
