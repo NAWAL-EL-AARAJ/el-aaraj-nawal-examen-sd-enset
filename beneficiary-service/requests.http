@@ -1,0 +1,43 @@
+### 1) Creation valide (RIB = 24 chiffres)
+POST http://localhost:8081/commands/beneficiaries/create
+Content-Type: application/json
+
+{
+  "nom": "El Aaraj",
+  "prenom": "Nawal",
+  "rib": "123456789012345678901234",
+  "type": "PHYSIQUE"
+}
+
+> {% client.global.set("beneficiaryId", response.body); %}
+
+### 2) Creation avec RIB invalide (doit renvoyer le message d'erreur)
+POST http://localhost:8081/commands/beneficiaries/create
+Content-Type: application/json
+
+{
+  "nom": "Alami",
+  "prenom": "Youssef",
+  "rib": "12345ABC",
+  "type": "MORALE"
+}
+
+### 3) Update du beneficiaire cree en 1)
+PUT http://localhost:8081/commands/beneficiaries/update/{{beneficiaryId}}
+Content-Type: application/json
+
+{
+  "nom": "El Aaraj",
+  "prenom": "Nawal Updated",
+  "rib": "999999999999999999999999",
+  "type": "MORALE"
+}
+
+### 4) Liste de tous les beneficiaires
+GET http://localhost:8081/query/beneficiaries/all
+
+### 5) Beneficiaire par id
+GET http://localhost:8081/query/beneficiaries/{{beneficiaryId}}
+
+### 6) Event store du beneficiaire
+GET http://localhost:8081/commands/beneficiaries/eventStore/{{beneficiaryId}}
