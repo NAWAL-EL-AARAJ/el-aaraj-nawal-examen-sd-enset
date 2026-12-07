@@ -14,25 +14,7 @@ Auteur : **Nawal El Aaraj**
 ## Architecture
 
 ```
-                         ┌──────────────────────┐
-                         │  Frontend Angular    │  :4200
-                         └──────────┬───────────┘
-                                    │ HTTP (CORS)
-                         ┌──────────▼───────────┐
-                         │   gateway-service    │  :8889  (Spring Cloud Gateway WebFlux)
-                         └──────────┬───────────┘
-              lb://BENEFICIARY-SERVICE │ lb://TRANSFER-SERVICE │ lb://CHAT-BOT-SERVICE
-          ┌─────────────────────────┼──────────────────────────┐
-┌─────────▼──────────┐   ┌──────────▼─────────┐   ┌────────────▼─────────┐
-│ beneficiary-service│   │  transfer-service  │   │   chat-bot-service   │
-│ :8081  CQRS + ES   │   │ :8082  CQRS + ES   │   │ :8083  Spring AI     │
-│ + serveur MCP      │◄──┼── client MCP (SSE) ┼───┤ + client MCP         │
-└─────────┬──────────┘   └──────────┬─────────┘   └──────────────────────┘
-          │  commandes / événements │
-          └────────────┬────────────┘
-             ┌─────────▼─────────┐
-             │   Axon Server     │  :8124 (gRPC) / :8024 (console)
-             └───────────────────┘
+<img width="945" height="712" alt="image" src="https://github.com/user-attachments/assets/3b191b56-7602-4127-95fe-bc434ba744ba" />
 
   config-service :8888 (config centralisée, dossier config-repo)
   discovery-service :8761 (annuaire Eureka)
