@@ -13,12 +13,13 @@ Auteur : **Nawal El Aaraj**
 
 ## Architecture
 
-```
-<img width="945" height="712" alt="image" src="https://github.com/user-attachments/assets/3b191b56-7602-4127-95fe-bc434ba744ba" />
+![Architecture du projet](docs/architecture.png)
 
-  config-service :8888 (config centralisée, dossier config-repo)
-  discovery-service :8761 (annuaire Eureka)
-```
+- Le **frontend** appelle uniquement la **Gateway** (port 8889).
+- La Gateway route les requêtes vers les services, qu'elle retrouve via **Eureka**. Tous les services chargent leur configuration depuis le **Config service**.
+- **beneficiary-service** et **transfer-service** séparent la partie **Command** (agrégats Axon) et la partie **Query** (projections H2 et outils MCP en lecture seule).
+- **Axon Server** sert d'event store et de bus de commandes, d'événements et de requêtes.
+- **chat-bot-service** est un agent IA Spring AI. Il interroge les services via son **client MCP** et utilise **OpenAI** comme LLM.
 
 ## Modules
 
