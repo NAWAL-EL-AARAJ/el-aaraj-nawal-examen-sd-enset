@@ -1,0 +1,78 @@
+### 1) Creation valide
+POST http://localhost:8082/commands/transfers/create
+Content-Type: application/json
+
+{
+  "beneficiaryId": "B-1",
+  "ribSource": "123456789012345678901234",
+  "montant": 1500,
+  "description": "Paiement loyer",
+  "type": "NORMAL"
+}
+
+> {% client.global.set("transferId", response.body); %}
+
+### 2) Montant <= 100 (erreur InvalidAmountException)
+POST http://localhost:8082/commands/transfers/create
+Content-Type: application/json
+
+{
+  "beneficiaryId": "B-1",
+  "ribSource": "123456789012345678901234",
+  "montant": 50,
+  "description": "Montant trop faible",
+  "type": "NORMAL"
+}
+
+### 3) Montant > solde simule de 10000 DH (erreur InsufficientBalanceException)
+POST http://localhost:8082/commands/transfers/create
+Content-Type: application/json
+
+{
+  "beneficiaryId": "B-1",
+  "ribSource": "123456789012345678901234",
+  "montant": 25000,
+  "description": "Montant trop eleve",
+  "type": "INSTANTANE"
+}
+
+### 4) Execute du virement 1 (ok : PENDING -> EXECUTED)
+PUT http://localhost:8082/commands/transfers/{{transferId}}/execute
+
+### 5) Cancel du virement 1 deja EXECUTED (erreur de transition)
+PUT http://localhost:8082/commands/transfers/{{transferId}}/cancel
+
+### 6) Creation d'un 2e virement
+POST http://localhost:8082/commands/transfers/create
+Content-Type: application/json
+
+{
+  "beneficiaryId": "B-2",
+  "ribSource": "123456789012345678901234",
+  "montant": 800,
+  "description": "Virement a annuler",
+  "type": "INSTANTANE"
+}
+
+> {% client.global.set("transferId2", response.body); %}
+
+### 7) Cancel du 2e virement (ok : PENDING -> CANCELED)
+PUT http://localhost:8082/commands/transfers/{{transferId2}}/cancel
+
+### 8) Reject (exemple, sur un virement PENDING)
+# PUT http://localhost:8082/commands/transfers/<id>/reject
+# Content-Type: application/json
+#
+# { "raison": "Beneficiaire bloque" }
+
+### 9) Tous les virements
+GET http://localhost:8082/query/transfers/all
+
+### 10) Virement par id
+GET http://localhost:8082/query/transfers/{{transferId}}
+
+### 11) Virements d'un beneficiaire
+GET http://localhost:8082/query/transfers/beneficiary/B-1
+
+### 12) Event store du virement 1
+GET http://localhost:8082/commands/transfers/eventStore/{{transferId}}
