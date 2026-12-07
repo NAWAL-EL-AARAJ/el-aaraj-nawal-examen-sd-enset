@@ -1,0 +1,17 @@
+### Prerequis : beneficiary-service (8081) et transfer-service (8082) demarres,
+### et la variable d'environnement OPENAI_API_KEY definie avant de lancer chat-bot-service.
+
+### 1) Liste tous les beneficiaires
+GET http://localhost:8083/chat?query=Liste tous les bénéficiaires
+
+### 2) Virements en attente
+GET http://localhost:8083/chat?query=Quels sont les virements en attente ?
+
+### 3) Montant total des virements
+GET http://localhost:8083/chat?query=Donne le montant total des virements
+
+### 4) Virements recus par un beneficiaire (remplacer El Aaraj par un nom existant)
+GET http://localhost:8083/chat?query=Quels virements a reçu le bénéficiaire El Aaraj ?
+
+### 5) Question de suivi (memoire de conversation)
+GET http://localhost:8083/chat?query=Et parmi eux, lesquels sont exécutés ?
