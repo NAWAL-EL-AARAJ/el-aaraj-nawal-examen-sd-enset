@@ -1,5 +1,5 @@
 .chat-card {
-  height: calc(100vh - 200px);
+  height: calc(100vh - 210px);
   min-height: 420px;
   display: flex;
   flex-direction: column;
@@ -8,33 +8,44 @@
 .chat-messages {
   flex: 1;
   overflow-y: auto;
-  background: #f5f7fb;
+  background:
+    radial-gradient(circle at 10% 10%, rgba(16, 185, 129, 0.06), transparent 40%),
+    radial-gradient(circle at 90% 90%, rgba(22, 54, 95, 0.07), transparent 40%),
+    #f6f8fb;
+  padding: 1.5rem;
 }
 
 .bubble {
   max-width: 75%;
-  padding: 0.6rem 0.9rem;
-  border-radius: 1rem;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  padding: 0.7rem 1rem;
+  border-radius: 1.1rem;
+  box-shadow: 0 2px 8px rgba(11, 31, 58, 0.08);
 }
 
 .bubble-text {
   white-space: pre-wrap;
+  line-height: 1.45;
 }
 
 .bubble-user {
-  background: #0d6efd;
+  background: linear-gradient(135deg, #10b981, #059669);
   color: #fff;
-  border-bottom-right-radius: 0.25rem;
+  border-bottom-right-radius: 0.3rem;
 }
 
 .bubble-assistant {
   background: #fff;
-  border-bottom-left-radius: 0.25rem;
+  color: #1e293b;
+  border: 1px solid #e2e8f0;
+  border-bottom-left-radius: 0.3rem;
+}
+
+.bubble-assistant .small {
+  color: #16365f;
 }
 
 .bubble-error {
-  background: #f8d7da;
-  color: #842029;
-  border-bottom-left-radius: 0.25rem;
+  background: #fee2e2;
+  color: #991b1b;
+  border-bottom-left-radius: 0.3rem;
 }

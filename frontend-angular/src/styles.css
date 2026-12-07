@@ -1,4 +1,136 @@
-/* Styles globaux (Bootstrap est charge via angular.json) */
+:root {
+  --bank-navy: #0b1f3a;
+  --bank-navy-2: #16365f;
+  --bank-accent: #10b981;
+  --bank-accent-dark: #059669;
+  --bank-bg: #eef2f7;
+  --bank-card-radius: 1rem;
+
+  --bs-primary: #10b981;
+  --bs-primary-rgb: 16, 185, 129;
+  --bs-link-color: #059669;
+  --bs-link-hover-color: #047857;
+  --bs-body-bg: var(--bank-bg);
+  --bs-body-color: #1e293b;
+  --bs-body-font-family: 'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --bs-border-color: #e2e8f0;
+}
+
 body {
-  background-color: #f8f9fa;
+  background: var(--bank-bg);
+  min-height: 100vh;
+}
+
+h2 {
+  font-weight: 700;
+  color: var(--bank-navy);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+h2::before {
+  content: '';
+  width: 6px;
+  height: 1.6rem;
+  border-radius: 3px;
+  background: linear-gradient(180deg, var(--bank-accent), var(--bank-navy-2));
+}
+
+.card {
+  border: none;
+  border-radius: var(--bank-card-radius);
+  box-shadow: 0 4px 18px rgba(11, 31, 58, 0.07) !important;
+  overflow: hidden;
+}
+
+.card-header {
+  background: #fff;
+  border-bottom: 1px solid #edf1f6;
+  color: var(--bank-navy);
+  padding: 0.9rem 1.25rem;
+}
+
+.btn {
+  border-radius: 0.6rem;
+  font-weight: 500;
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--bank-accent);
+  --bs-btn-border-color: var(--bank-accent);
+  --bs-btn-hover-bg: var(--bank-accent-dark);
+  --bs-btn-hover-border-color: var(--bank-accent-dark);
+  --bs-btn-active-bg: #047857;
+  --bs-btn-active-border-color: #047857;
+  --bs-btn-disabled-bg: #6ee7b7;
+  --bs-btn-disabled-border-color: #6ee7b7;
+  box-shadow: 0 3px 10px rgba(16, 185, 129, 0.25);
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--bank-accent-dark);
+  --bs-btn-border-color: var(--bank-accent);
+  --bs-btn-hover-bg: var(--bank-accent);
+  --bs-btn-hover-border-color: var(--bank-accent);
+  --bs-btn-active-bg: var(--bank-accent-dark);
+  --bs-btn-active-border-color: var(--bank-accent-dark);
+  border-radius: 2rem;
+}
+
+.form-control,
+.form-select {
+  border-radius: 0.6rem;
+  border-color: #dbe2ea;
+  background-color: #f8fafc;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--bank-accent);
+  background-color: #fff;
+  box-shadow: 0 0 0 0.2rem rgba(16, 185, 129, 0.18);
+}
+
+.form-label {
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: #475569;
+}
+
+.table {
+  --bs-table-hover-bg: #f0fdf8;
+}
+
+.table thead th {
+  background: #f8fafc;
+  color: #64748b;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom-width: 1px;
+}
+
+.table td {
+  border-color: #f1f5f9;
+}
+
+.badge {
+  border-radius: 2rem;
+  padding: 0.4em 0.8em;
+  font-weight: 600;
+}
+
+.alert {
+  border: none;
+  border-radius: 0.8rem;
+  border-left: 5px solid;
+}
+
+.alert-danger {
+  border-left-color: #dc2626;
+}
+
+.alert-success {
+  border-left-color: var(--bank-accent);
 }
