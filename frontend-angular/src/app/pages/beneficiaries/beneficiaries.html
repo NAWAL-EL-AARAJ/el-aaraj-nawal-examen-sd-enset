@@ -1,0 +1,92 @@
+<h2 class="mb-4">Bénéficiaires</h2>
+
+@if (error()) {
+  <div class="alert alert-danger alert-dismissible" role="alert">
+    {{ error() }}
+    <button type="button" class="btn-close" aria-label="Fermer" (click)="error.set(null)"></button>
+  </div>
+}
+@if (success()) {
+  <div class="alert alert-success alert-dismissible" role="alert">
+    {{ success() }}
+    <button type="button" class="btn-close" aria-label="Fermer" (click)="success.set(null)"></button>
+  </div>
+}
+
+<div class="card shadow-sm mb-4">
+  <div class="card-header fw-semibold">Nouveau bénéficiaire</div>
+  <div class="card-body">
+    <form #f="ngForm" (ngSubmit)="create()" class="row g-3">
+      <div class="col-md-3">
+        <label class="form-label" for="nom">Nom</label>
+        <input id="nom" name="nom" class="form-control" [(ngModel)]="form.nom" required />
+      </div>
+      <div class="col-md-3">
+        <label class="form-label" for="prenom">Prénom</label>
+        <input id="prenom" name="prenom" class="form-control" [(ngModel)]="form.prenom" required />
+      </div>
+      <div class="col-md-4">
+        <label class="form-label" for="rib">RIB</label>
+        <input id="rib" name="rib" class="form-control font-monospace" [(ngModel)]="form.rib"
+               placeholder="24 chiffres" required />
+        <div class="form-text">{{ form.rib.length }} / 24 caractères</div>
+      </div>
+      <div class="col-md-2">
+        <label class="form-label" for="type">Type</label>
+        <select id="type" name="type" class="form-select" [(ngModel)]="form.type">
+          <option value="PHYSIQUE">Physique</option>
+          <option value="MORALE">Morale</option>
+        </select>
+      </div>
+      <div class="col-12">
+        <button type="submit" class="btn btn-primary" [disabled]="saving() || f.invalid">
+          @if (saving()) {
+            <span class="spinner-border spinner-border-sm me-1"></span>
+          }
+          Créer
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <span class="fw-semibold">Liste des bénéficiaires ({{ beneficiaries().length }})</span>
+    <button class="btn btn-sm btn-outline-secondary" (click)="load()" [disabled]="loading()">Actualiser</button>
+  </div>
+  <div class="table-responsive">
+    <table class="table table-striped table-hover mb-0 align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>Nom</th>
+          <th>Prénom</th>
+          <th>RIB</th>
+          <th>Type</th>
+          <th>Id</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (b of beneficiaries(); track b.id) {
+          <tr>
+            <td>{{ b.nom }}</td>
+            <td>{{ b.prenom }}</td>
+            <td class="font-monospace">{{ b.rib }}</td>
+            <td>
+              <span class="badge" [class]="b.type === 'PHYSIQUE' ? 'bg-info text-dark' : 'bg-secondary'">
+                {{ b.type === 'PHYSIQUE' ? 'Physique' : 'Morale' }}
+              </span>
+            </td>
+            <td class="small text-muted">{{ b.id }}</td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="5" class="text-center text-muted py-4">
+              {{ loading() ? 'Chargement...' : 'Aucun bénéficiaire' }}
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

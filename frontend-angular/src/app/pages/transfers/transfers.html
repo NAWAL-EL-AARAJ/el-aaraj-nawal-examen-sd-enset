@@ -1,0 +1,111 @@
+<h2 class="mb-4">Virements</h2>
+
+@if (error()) {
+  <div class="alert alert-danger alert-dismissible" role="alert">
+    {{ error() }}
+    <button type="button" class="btn-close" aria-label="Fermer" (click)="error.set(null)"></button>
+  </div>
+}
+@if (success()) {
+  <div class="alert alert-success alert-dismissible" role="alert">
+    {{ success() }}
+    <button type="button" class="btn-close" aria-label="Fermer" (click)="success.set(null)"></button>
+  </div>
+}
+
+<div class="card shadow-sm mb-4">
+  <div class="card-header fw-semibold">Nouveau virement</div>
+  <div class="card-body">
+    <form #f="ngForm" (ngSubmit)="create()" class="row g-3">
+      <div class="col-md-4">
+        <label class="form-label" for="beneficiaryId">Bénéficiaire</label>
+        <select id="beneficiaryId" name="beneficiaryId" class="form-select" [(ngModel)]="form.beneficiaryId" required>
+          <option value="" disabled>-- Choisir un bénéficiaire --</option>
+          @for (b of beneficiaries(); track b.id) {
+            <option [value]="b.id">{{ b.nom }} {{ b.prenom }} ({{ b.rib }})</option>
+          }
+        </select>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label" for="ribSource">RIB source</label>
+        <input id="ribSource" name="ribSource" class="form-control font-monospace" [(ngModel)]="form.ribSource"
+               placeholder="RIB du compte débité" required />
+      </div>
+      <div class="col-md-2">
+        <label class="form-label" for="montant">Montant (DH)</label>
+        <input id="montant" name="montant" type="number" class="form-control" [(ngModel)]="form.montant" required />
+        <div class="form-text">&gt; 100 DH, solde 10 000 DH</div>
+      </div>
+      <div class="col-md-2">
+        <label class="form-label" for="type">Type</label>
+        <select id="type" name="type" class="form-select" [(ngModel)]="form.type">
+          <option value="NORMAL">Normal</option>
+          <option value="INSTANTANE">Instantané</option>
+        </select>
+      </div>
+      <div class="col-md-10">
+        <label class="form-label" for="description">Description</label>
+        <input id="description" name="description" class="form-control" [(ngModel)]="form.description" />
+      </div>
+      <div class="col-md-2 d-flex align-items-end">
+        <button type="submit" class="btn btn-primary w-100" [disabled]="busy() || f.invalid">
+          @if (busy()) {
+            <span class="spinner-border spinner-border-sm me-1"></span>
+          }
+          Créer
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <span class="fw-semibold">Liste des virements ({{ transfers().length }})</span>
+    <button class="btn btn-sm btn-outline-secondary" (click)="load(); loadBeneficiaries()" [disabled]="loading()">
+      Actualiser
+    </button>
+  </div>
+  <div class="table-responsive">
+    <table class="table table-hover mb-0 align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>Date</th>
+          <th>Bénéficiaire</th>
+          <th>RIB source</th>
+          <th class="text-end">Montant</th>
+          <th>Description</th>
+          <th>Type</th>
+          <th>Statut</th>
+          <th class="text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (t of transfers(); track t.id) {
+          <tr>
+            <td class="small">{{ t.date | date: 'dd/MM/yyyy HH:mm' }}</td>
+            <td>{{ beneficiaryName(t.beneficiaryId) }}</td>
+            <td class="font-monospace small">{{ t.ribSource }}</td>
+            <td class="text-end fw-semibold">{{ t.montant | number: '1.2-2' }} DH</td>
+            <td>{{ t.description }}</td>
+            <td>{{ t.type === 'INSTANTANE' ? 'Instantané' : 'Normal' }}</td>
+            <td><span class="badge" [class]="statusClasses[t.status]">{{ statusLabels[t.status] }}</span></td>
+            <td class="text-end text-nowrap">
+              @if (t.status === 'PENDING') {
+                <button class="btn btn-sm btn-success me-1" (click)="execute(t)" [disabled]="busy()">Exécuter</button>
+                <button class="btn btn-sm btn-danger me-1" (click)="reject(t)" [disabled]="busy()">Rejeter</button>
+                <button class="btn btn-sm btn-outline-secondary" (click)="cancel(t)" [disabled]="busy()">Annuler</button>
+              }
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="8" class="text-center text-muted py-4">
+              {{ loading() ? 'Chargement...' : 'Aucun virement' }}
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

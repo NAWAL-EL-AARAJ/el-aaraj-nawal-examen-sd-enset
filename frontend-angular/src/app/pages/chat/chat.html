@@ -1,0 +1,38 @@
+<h2 class="mb-4">Assistant IA</h2>
+
+<div class="card shadow-sm chat-card">
+  <div class="card-body chat-messages" #messagesBox>
+    @for (m of messages(); track $index) {
+      <div class="d-flex mb-3" [class.justify-content-end]="m.role === 'user'">
+        <div class="bubble" [class]="'bubble bubble-' + m.role">
+          <div class="small fw-semibold mb-1">
+            {{ m.role === 'user' ? 'Vous' : m.role === 'assistant' ? 'Assistant' : 'Erreur' }}
+          </div>
+          <div class="bubble-text">{{ m.text }}</div>
+        </div>
+      </div>
+    }
+    @if (pending()) {
+      <div class="d-flex mb-3">
+        <div class="bubble bubble-assistant text-muted">
+          <span class="spinner-grow spinner-grow-sm me-2"></span>L'assistant réfléchit, en cours...
+        </div>
+      </div>
+    }
+  </div>
+
+  <div class="card-footer bg-white">
+    <div class="mb-2">
+      @for (s of suggestions; track s) {
+        <button type="button" class="btn btn-sm btn-outline-primary me-2 mb-1" (click)="send(s)" [disabled]="pending()">
+          {{ s }}
+        </button>
+      }
+    </div>
+    <form (ngSubmit)="send()" class="d-flex gap-2">
+      <input name="query" class="form-control" [(ngModel)]="query" placeholder="Posez votre question..."
+             autocomplete="off" [disabled]="pending()" />
+      <button type="submit" class="btn btn-primary px-4" [disabled]="pending() || !query.trim()">Envoyer</button>
+    </form>
+  </div>
+</div>

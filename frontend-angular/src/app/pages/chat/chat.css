@@ -1,0 +1,40 @@
+.chat-card {
+  height: calc(100vh - 200px);
+  min-height: 420px;
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  background: #f5f7fb;
+}
+
+.bubble {
+  max-width: 75%;
+  padding: 0.6rem 0.9rem;
+  border-radius: 1rem;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.bubble-text {
+  white-space: pre-wrap;
+}
+
+.bubble-user {
+  background: #0d6efd;
+  color: #fff;
+  border-bottom-right-radius: 0.25rem;
+}
+
+.bubble-assistant {
+  background: #fff;
+  border-bottom-left-radius: 0.25rem;
+}
+
+.bubble-error {
+  background: #f8d7da;
+  color: #842029;
+  border-bottom-left-radius: 0.25rem;
+}

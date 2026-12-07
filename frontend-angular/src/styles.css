@@ -1,0 +1,4 @@
+/* Styles globaux (Bootstrap est charge via angular.json) */
+body {
+  background-color: #f8f9fa;
+}
