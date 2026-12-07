@@ -17,7 +17,6 @@ export class BeneficiaryService {
     return this.http.get<Beneficiary>(`${this.baseUrl}/query/beneficiaries/${id}`);
   }
 
-  /** Renvoie l'id du beneficiaire cree (texte brut). */
   create(request: CreateBeneficiaryRequest): Observable<string> {
     return this.http.post(`${this.baseUrl}/commands/beneficiaries/create`, request, { responseType: 'text' });
   }

@@ -17,7 +17,6 @@ export class TransferService {
     return this.http.get<Transfer[]>(`${this.baseUrl}/query/transfers/beneficiary/${beneficiaryId}`);
   }
 
-  /** Renvoie l'id du virement cree (texte brut). */
   create(request: CreateTransferRequest): Observable<string> {
     return this.http.post(`${this.baseUrl}/commands/transfers/create`, request, { responseType: 'text' });
   }

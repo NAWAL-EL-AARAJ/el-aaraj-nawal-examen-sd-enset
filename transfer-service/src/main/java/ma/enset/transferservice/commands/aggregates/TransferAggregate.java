@@ -40,7 +40,6 @@ public class TransferAggregate {
     private TransferType type;
     private TransferStatus status;
 
-    // Requis par Axon
     public TransferAggregate() {
     }
 
@@ -117,10 +116,6 @@ public class TransferAggregate {
         this.status = TransferStatus.CANCELED;
     }
 
-    /**
-     * Transitions autorisees : PENDING -> EXECUTED | REJECTED | CANCELED.
-     * EXECUTED, REJECTED et CANCELED sont des etats finaux.
-     */
     private void checkTransition(TransferStatus cible) {
         boolean autorisee = this.status == TransferStatus.PENDING
                 && (cible == TransferStatus.EXECUTED
@@ -130,10 +125,6 @@ public class TransferAggregate {
             throw new InvalidStatusTransitionException("Transition interdite : " + this.status + " -> " + cible);
     }
 
-    /**
-     * Simule l'appel au service distant de gestion des comptes.
-     * Solde simule = 10000 DH : le solde est insuffisant si montant > 10000.
-     */
     private boolean checkBalanceRemote(String rib, double montant) {
         log.info("Appel (simule) du service des comptes pour le RIB {}", rib);
         return montant <= SOLDE_SIMULE;

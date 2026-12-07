@@ -24,7 +24,6 @@ export class TransfersPage implements OnInit {
   error = signal<string | null>(null);
   success = signal<string | null>(null);
 
-  /** id du beneficiaire -> "Nom Prenom" pour l'affichage dans le tableau */
   beneficiaryNames = computed(() => {
     const map = new Map<string, string>();
     for (const b of this.beneficiaries()) map.set(b.id, `${b.nom} ${b.prenom}`);
@@ -99,7 +98,6 @@ export class TransfersPage implements OnInit {
     return this.beneficiaryNames().get(id) ?? id;
   }
 
-  /** Envoie une commande, affiche le resultat puis recharge la liste apres 500 ms (coherence eventuelle CQRS). */
   private run(command: Observable<string>, onSuccess: (result: string) => string): void {
     this.error.set(null);
     this.success.set(null);

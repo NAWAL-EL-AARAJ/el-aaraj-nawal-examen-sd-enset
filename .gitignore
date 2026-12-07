@@ -2,7 +2,6 @@ target/
 .idea/workspace.xml
 *.log
 
-# Secrets (cle OpenAI, etc.) : ne jamais commiter
 .env
 .env.*
 *.env

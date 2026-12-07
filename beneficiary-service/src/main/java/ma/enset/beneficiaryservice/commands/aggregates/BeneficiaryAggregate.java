@@ -23,7 +23,6 @@ public class BeneficiaryAggregate {
     private String rib;
     private TypePersonne type;
 
-    // Requis par Axon
     public BeneficiaryAggregate() {
     }
 
@@ -81,10 +80,6 @@ public class BeneficiaryAggregate {
             throw new InvalidRibException("RIB invalide : " + rib + " (le RIB doit contenir exactement 24 chiffres)");
     }
 
-    /**
-     * Simule l'appel d'un service REST distant de validation de RIB.
-     * Un RIB est considere valide s'il contient exactement 24 chiffres.
-     */
     private boolean validateRibRemote(String rib) {
         log.info("Appel (simule) du service distant de validation du RIB {}", rib);
         return rib != null && rib.matches("\\d{24}");

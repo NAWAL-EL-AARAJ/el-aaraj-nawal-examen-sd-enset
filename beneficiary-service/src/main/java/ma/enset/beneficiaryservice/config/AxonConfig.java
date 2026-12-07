@@ -10,12 +10,6 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class AxonConfig {
 
-    /**
-     * Serializer Jackson des messages (commandes, requetes, reponses) avec "default typing" :
-     * permet a Axon de reconstruire une List<Beneficiary> (sinon List<LinkedHashMap>)
-     * pour ResponseTypes.multipleInstancesOf(...).
-     * On utilise une copie de l'ObjectMapper pour ne pas impacter le JSON des API REST.
-     */
     @Bean
     @Qualifier("messageSerializer")
     public Serializer messageSerializer(ObjectMapper objectMapper) {

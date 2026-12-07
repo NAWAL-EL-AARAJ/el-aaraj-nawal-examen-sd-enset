@@ -47,7 +47,6 @@ export class BeneficiariesPage implements OnInit {
         this.saving.set(false);
         this.success.set(`Bénéficiaire créé (id : ${id})`);
         this.form = this.emptyForm();
-        // Coherence eventuelle CQRS : la projection est mise a jour de facon asynchrone
         setTimeout(() => this.load(), 500);
       },
       error: (err) => {

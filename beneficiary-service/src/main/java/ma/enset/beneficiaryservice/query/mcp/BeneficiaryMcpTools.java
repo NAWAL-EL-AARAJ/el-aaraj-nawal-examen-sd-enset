@@ -10,9 +10,6 @@ import org.springframework.stereotype.Component;
 
 import java.util.List;
 
-/**
- * Outils MCP exposes au chat-bot : LECTURE SEULE (partie Query du CQRS).
- */
 @Component
 @AllArgsConstructor
 @Slf4j

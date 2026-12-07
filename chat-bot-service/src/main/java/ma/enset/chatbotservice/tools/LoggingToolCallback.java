@@ -7,10 +7,6 @@ import org.springframework.ai.tool.ToolCallback;
 import org.springframework.ai.tool.definition.ToolDefinition;
 import org.springframework.ai.tool.metadata.ToolMetadata;
 
-/**
- * Decorateur d'un ToolCallback MCP : trace dans les logs chaque outil appele par le LLM,
- * avec ses arguments et sa reponse.
- */
 public class LoggingToolCallback implements ToolCallback {
     private static final Logger log = LoggerFactory.getLogger(LoggingToolCallback.class);
     private final ToolCallback delegate;

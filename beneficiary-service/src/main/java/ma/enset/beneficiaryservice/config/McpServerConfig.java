@@ -9,9 +9,6 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class McpServerConfig {
 
-    /**
-     * Enregistre les outils @Tool aupres du serveur MCP (transport SSE : /sse).
-     */
     @Bean
     public ToolCallbackProvider beneficiaryTools(BeneficiaryMcpTools tools) {
         return MethodToolCallbackProvider.builder().toolObjects(tools).build();
